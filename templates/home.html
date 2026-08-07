@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        {% load static %}
+        <title>weather-application</title>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    </head>
+    <body>
+
+     <div class="weather-container">
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <h1>🌤 Weather check</h1>
+            <form method="GET" class="search-form">
+                <input type="text" name="city" value="{{ city_name }}" placeholder="Search any city...">
+                <button type="submit">
+                    <i class="fa-solid fa-magnifying-glass">check</i>
+                </button>
+                {% if error %}
+    <p style="color:red;">{{ error }}</p>
+{% endif %}
+            </form>
+        </div>
+
+        <!-- Main Weather Card -->
+        <div class="main-card">
+
+            <div class="weather-icon">☀️ </div>
+            <div class="temperature"> {{ temperature }}°C</div>
+            <div class="city">📍{{ city_name }}</div>
+            <div class="condition"> Clear Sky</div>
+
+        </div>
+
+        <!-- Weather Details -->
+        <div class="details-grid">
+
+            <div class="detail-card">
+                <i class="fa-solid fa-droplet"></i>
+                <h3>Humidity</h3>
+                <p>{{ humidity }}</p>
+            </div>
+
+            <div class="detail-card">
+                <i class="fa-solid fa-wind"></i>
+                <h3>Wind</h3>
+                <p>{{ wind }}</p>
+            </div>
+
+            <div class="detail-card">
+                <i class="fa-solid fa-temperature-half"></i>
+                <h3>Temperature</h3>
+                <p>{{temperature}}</p>
+            </div>
+
+            <div class="detail-card">
+                <i class="fa-solid fa-gauge-high"></i>
+                <h3>Cloud</h3>
+                <p>{{cloud}}</p>
+            </div>
+
+        </div>
+
+        <!-- Bottom Info -->
+        <div class="bottom-info">
+
+            <div class="info-box">
+                <i class="fa-solid fa-sun"></i>
+                <div>
+                    <h4>Sunrise</h4>
+                    <p>{{ sunrise }}</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <i class="fa-solid fa-moon"></i>
+                <div>
+                    <h4>Sunset</h4>
+                    <p>{{ sunset }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
