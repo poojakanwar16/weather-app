@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-u@17)jtd8+zps(7rzup5$##%f7rd&s&@kjpsbw##a$yu%phbgb
 DEBUG = True
 
 ALLOWED_HOSTS = [
-     'weather-fa6078y5h-pooja-8d6b.vercel.app',
+     '.vercel.app',
     'localhost',
     '127.0.0.1',
 ]
